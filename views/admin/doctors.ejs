@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Doctors</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark bg-dark">
+<div class="container">
+
+<span class="navbar-brand">Admin Panel</span>
+
+<a href="/admin/add-doctor" class="btn btn-success">
+Add Doctor
+</a>
+
+</div>
+</nav>
+
+<div class="container mt-5">
+
+<table class="table table-bordered">
+
+<tr>
+<th>Name</th>
+<th>Specialization</th>
+<th>Fees</th>
+<th>Actions</th>
+</tr>
+
+<% doctors.forEach(function(doc){ %>
+
+<tr>
+
+<td><%= doc.name %></td>
+
+<td><%= doc.specialization %></td>
+
+<td>₹<%= doc.fees %></td>
+
+<td>
+
+<a href="/admin/edit-doctor/<%= doc._id %>" class="btn btn-warning">
+Edit
+</a>
+
+<form action="/admin/delete-doctor/<%= doc._id %>" method="POST" style="display:inline;">
+<button class="btn btn-danger">
+Delete
+</button>
+</form>
+
+</td>
+
+</tr>
+
+<% }) %>
+
+</table>
+
+</div>
+
+</body>
+</html>

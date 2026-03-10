@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Appointments</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+<h2>My Appointments</h2>
+
+<table class="table table-bordered">
+
+<tr>
+<th>Doctor</th>
+<th>Specialization</th>
+<th>Date</th>
+<th>Time</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+
+<% appointments.forEach(function(app){ %>
+
+<tr>
+
+<td><%= app.doctorId.name %></td>
+
+<td><%= app.doctorId.specialization %></td>
+
+<td><%= app.date %></td>
+
+<td><%= app.time %></td>
+
+<td><%= app.status %></td>
+
+<td>
+
+<% if(app.status === "booked"){ %>
+
+<form action="/cancel-appointment/<%= app._id %>" method="POST">
+<button class="btn btn-danger">
+Cancel
+</button>
+</form>
+
+<% } %>
+
+</td>
+
+</tr>
+
+<% }) %>
+
+</table>
+
+<a href="/dashboard" class="btn btn-secondary">
+Back
+</a>
+
+</div>
+
+</body>
+</html>
